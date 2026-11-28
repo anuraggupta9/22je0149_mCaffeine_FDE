@@ -4,56 +4,92 @@
 **Admission Number:** 22JE0149  
 **Institute:** IIT (ISM) Dhanbad
 
-<details>
-<summary><strong>Project Links</strong></summary>
-
-- **Live Application:** https://two2je0149-mcaffeine-fde.onrender.com/
-- **GitHub Repository:** https://github.com/anuraggupta9/22je0149_mCaffeine_FDE
-- **Claude AI Development Session 1:** https://claude.ai/chat/7dcce639-a9a8-458e-b499-b72e3ab40662
-- **Claude AI Development Session 2:** https://claude.ai/chat/8c439dd3-1b59-47d4-b7aa-0ccc0d8d6a54
-
-</details>
+| Resource | Link |
+|---|---|
+| Live Application | [PO Manager](https://two2je0149-mcaffeine-fde.onrender.com/) |
+| GitHub Repository | [22je0149_mCaffeine_FDE](https://github.com/anuraggupta9/22je0149_mCaffeine_FDE) |
+| Claude AI Session 1 | [Development Conversation 1](https://claude.ai/chat/7dcce639-a9a8-458e-b499-b72e3ab40662) |
+| Claude AI Session 2 | [Development Conversation 2](https://claude.ai/chat/8c439dd3-1b59-47d4-b7aa-0ccc0d8d6a54) |
 
 ---
 
 ## 1. Project Overview
 
-PO Manager is a web-based Purchase Order (PO) management and approval system developed as part of the PEP Brands Forward Deployed Engineer (FDE) technical assignment.
+PO Manager is a web-based Purchase Order (PO) management and approval system developed for the PEP Brands Forward Deployed Engineer (FDE) technical assignment.
 
-The application aims to replace the traditional inbox-and-spreadsheet-based purchase order process with a centralized platform where employees can create, manage and submit purchase orders, while authorized approvers can review, approve or reject them.
-
-The primary objective is to reduce manual errors, prevent unauthorized approvals, maintain a complete audit trail and provide visibility into the entire purchase order lifecycle.
+The application replaces the traditional inbox-and-spreadsheet-based PO process with a centralized platform where employees can create, manage and submit purchase orders, while authorized approvers can review, approve or reject them.
 
 ### Key Features
 
-- User authentication using Supabase Auth.
+- Authentication using Supabase Auth.
 - Role-based access control.
 - Purchase order creation, editing and submission.
 - Approval and rejection workflow.
 - Prevention of self-approval.
 - Purchase order history and audit logging.
 - Role-based Approval Workflow dashboard.
-- Centralized database using Supabase PostgreSQL.
-- REST API powered by FastAPI.
+- Centralized PostgreSQL database.
 - Docker-based deployment on Render.
 
-## 2. Technology Stack
+## 2. Application Screenshots
 
-| Layer | Technology |
+The following screenshots demonstrate the application's major features and user workflows.
+
+
+### 2.1 Login Page
+
+<!-- PASTE LOGIN SCREENSHOT HERE --><img width="538" height="831" alt="image" src="https://github.com/user-attachments/assets/2326fa7c-7703-4d66-8751-39c09521f7cc" />
+
+![Login Page](screenshots/login.png)
+
+### 2.2 Employee Dashboard
+
+<!-- PASTE EMPLOYEE DASHBOARD SCREENSHOT HERE --><img width="1898" height="819" alt="image" src="https://github.com/user-attachments/assets/6b01a009-cf6c-4fd5-93db-20090a3bf718" />
+
+![Employee Dashboard](screenshots/employee-dashboard.png)
+
+### 2.3 Create Purchase Order
+
+<!-- PASTE CREATE PO SCREENSHOT HERE --><img width="1873" height="956" alt="image" src="https://github.com/user-attachments/assets/145169e4-7f2e-4eb2-9f6b-4e42823c5134" />
+
+![Create Purchase Order](screenshots/create-po.png)
+
+### 2.4 Approver Dashboard
+
+<!-- PASTE APPROVER DASHBOARD SCREENSHOT HERE --><img width="1894" height="888" alt="image" src="https://github.com/user-attachments/assets/8f085180-4388-4a94-a00f-efdc13527c03" />
+
+![Approver Dashboard](screenshots/approver-dashboard.png)
+
+### 2.5 Approval Workflow
+
+<!-- PASTE APPROVAL WORKFLOW SCREENSHOT HERE --><img width="1884" height="813" alt="image" src="https://github.com/user-attachments/assets/9dd6136c-cd0d-4656-b686-b8ca80975e0d" />
+
+![Approval Workflow](screenshots/approval-workflow.png)
+
+### 2.6 Purchase Order Details and History
+
+<!-- PASTE PO HISTORY SCREENSHOT HERE --><img width="1858" height="982" alt="Screenshot 2026-11-28 214311" src="https://github.com/user-attachments/assets/15822a88-3a36-455a-b640-656545da5bcc" />
+
+![Purchase Order History](screenshots/po-history.png)
+
+---
+
+## 3. Technology Stack
+
+| Component | Technology |
 |---|---|
 | Frontend | React.js, Vite |
 | Backend | Python, FastAPI |
 | Authentication | Supabase Auth |
 | Database | Supabase PostgreSQL |
 | ORM | SQLAlchemy 2.0 |
-| Data Validation | Pydantic |
-| Database Migrations | Alembic |
-| API Communication | REST API |
+| Validation | Pydantic |
+| Migrations | Alembic |
+| API | REST API |
 | Containerization | Docker |
 | Deployment | Render |
-| Version Control | Git, GitHub |
 
-## 3. System Architecture
+## 4. System Architecture
 
 The application follows a client-server architecture with a React frontend and FastAPI backend.
 
@@ -75,63 +111,51 @@ flowchart TD
 ### Request Journey
 
 1. The user accesses the application through the browser.
-2. Supabase Auth handles user authentication.
-3. After successful login, the frontend obtains an access token.
-4. The frontend sends authenticated API requests to FastAPI.
-5. FastAPI verifies the JWT and identifies the authenticated user.
-6. The backend checks the user's application role, ownership and requested operation.
-7. SQLAlchemy communicates with Supabase PostgreSQL to perform authorized operations.
-8. The backend returns the appropriate response to the frontend.
-9. Workflow activities are recorded in the audit history.
+2. Supabase Auth authenticates the user.
+3. The frontend obtains an access token.
+4. The frontend sends an authenticated API request to FastAPI.
+5. FastAPI verifies the JWT and identifies the current user.
+6. The backend checks role permissions, ownership and workflow rules.
+7. SQLAlchemy interacts with Supabase PostgreSQL.
+8. The backend returns the response to the frontend.
+9. Relevant workflow activities are recorded in the audit history.
 
-Authorization and business rules are enforced on the backend rather than relying only on frontend visibility.
+## 5. Authentication and Role-Based Access Control
 
-## 4. Authentication and Role-Based Access Control
-
-Supabase Auth is responsible for user authentication and password management, while custom authorization logic is implemented inside FastAPI.
-
-### Authentication
-
-- Email and password authentication.
-- Supabase access-token integration.
-- JWT verification on protected API endpoints.
-- Current-user dependency for identifying authenticated users.
-- Application user profiles linked to Supabase user IDs.
-- Application-level roles maintained in PostgreSQL.
+Supabase Auth handles authentication and password management, while custom authorization logic is implemented inside FastAPI.
 
 ### Application Roles
 
 | Role | Permissions |
 |---|---|
-| Creator / Employee | Create, view, edit and submit own purchase orders |
-| Approver | View submitted purchase orders and approve or reject eligible requests |
-| Creator + Approver | Perform both roles but cannot approve or reject their own purchase orders |
+| Creator / Employee | Create, view, edit and submit own POs |
+| Approver | View submitted POs and approve or reject them |
+| Creator + Approver | Both roles, but cannot approve their own POs |
 
 ### Security Rules
 
 - Unauthenticated requests are rejected.
-- Only authorized approvers can approve or reject purchase orders.
-- Users cannot approve their own purchase orders.
-- Employees cannot access other employees' purchase orders.
-- Submitted and approved purchase orders cannot be edited by creators.
+- Only authorized approvers can approve or reject POs.
+- Nobody can approve or reject their own PO.
+- Creators can access only their own POs.
+- Creators can edit POs only in DRAFT or REJECTED status.
+- SUBMITTED and APPROVED POs are locked for editing.
 - Rejection requires a reason.
-- Only submitted purchase orders can be approved or rejected.
-- Approval and rejection actions are recorded in the audit history.
+- Only SUBMITTED POs can be approved or rejected.
+- Every important workflow action is recorded.
 
 ### HTTP Status Codes
 
-| Status Code | Meaning |
+| Status | Meaning |
 |---|---|
-| 401 | Missing, invalid or expired authentication token |
-| 403 | Authenticated user does not have the required permission |
-| 404 | Requested resource does not exist or is inaccessible |
-| 409 | Invalid state transition or conflicting operation |
+| 401 | Missing or invalid authentication |
+| 403 | Insufficient permissions |
+| 404 | Resource does not exist or is inaccessible |
+| 409 | Invalid state transition or conflict |
 
-**Authorization implementation:** FastAPI authentication dependencies and backend purchase-order authorization/business logic.
+Authorization is enforced by backend authentication dependencies and purchase-order business logic, not merely by hiding frontend buttons.
 
-## 5. Purchase Order Approval Workflow
-
-The application follows a controlled state-transition workflow.
+## 6. Purchase Order Approval Workflow
 
 ```mermaid
 stateDiagram-v2
@@ -143,151 +167,104 @@ stateDiagram-v2
     APPROVED --> [*]
 ```
 
-### Workflow Description
+- **DRAFT:** Creator creates and edits the PO.
+- **SUBMITTED:** PO is sent for approval and becomes locked.
+- **APPROVED:** Authorized approver approves the PO. Final state.
+- **REJECTED:** Approver rejects the PO with a mandatory reason. Creator can edit and resubmit the same PO.
 
-**1. Draft**
+## 7. Purchase Order History and Audit Trail
 
-An employee creates a purchase order and can edit its details.
+The application uses the `audit_logs` and `approvals` tables to maintain the purchase order activity history.
 
-**2. Submitted**
+The PO Details page displays the chronological lifecycle of a purchase order:
 
-The employee submits the purchase order for approval. The submitted record becomes locked for editing.
-
-**3. Approved**
-
-An authorized approver approves the purchase order. This is a final state.
-
-**4. Rejected**
-
-An approver rejects the purchase order with a mandatory reason. The creator can correct the same purchase order and submit it again.
-
-Every important workflow action is recorded with the actor, action, timestamp and relevant comments.
-
-## 6. Purchase Order History and Audit Trail
-
-The application maintains a chronological record of purchase order activities using the `audit_logs` and `approvals` tables.
-
-The PO Details page provides visibility into the purchase order lifecycle, including:
-
-- Purchase order creation.
-- Submission for approval.
+- Creation.
+- Submission.
 - Rejection and rejection reason.
-- Subsequent edits and resubmission.
+- Edits and resubmission.
 - Final approval.
 
-Each history entry identifies the actor, action, timestamp and associated comments where available.
+Each history entry records the actor, action, timestamp and associated comments where available.
 
-Historical audit records are preserved rather than overwritten during subsequent workflow operations.
+Historical records are preserved rather than overwritten during subsequent workflow operations.
 
-## 7. Database Design
+## 8. Database Design
 
-The application uses Supabase PostgreSQL as its centralized database.
-
-The main database entities include:
+The application uses Supabase PostgreSQL.
 
 | Table | Purpose |
 |---|---|
-| `users` | Application user information and roles |
-| `purchase_orders` | Purchase order header information and status |
-| `line_items` | Individual products, quantities and prices |
+| `users` | User profiles and application roles |
+| `purchase_orders` | PO header information and status |
+| `line_items` | Products, quantities and prices |
 | `approvals` | Approval and rejection records |
 | `audit_logs` | Chronological activity history |
 
-The database maintains relationships between purchase orders, their creators, line items and workflow records.
-
-SQLAlchemy 2.0 is used for database interaction, while Alembic manages database schema migrations.
+SQLAlchemy 2.0 handles database interactions, and Alembic manages schema migrations.
 
 UUIDs are used for primary identifiers.
 
-## 8. PDF Processing and Validation
+## 9. PDF Processing and Validation
 
-PDF processing is intended to reduce manual purchase order data entry.
+The assignment specifies two levels of digital PDF processing.
 
-The assignment defines two implementation levels:
+**Level 1 – Header Extraction**
 
-### Level 1 – Header Extraction
+- PO number.
+- PO date.
+- Vendor name.
+- PO total.
+- Editable review form.
+- Extraction method identification.
 
-- Extract PO number.
-- Extract PO date.
-- Extract vendor name.
-- Extract PO total.
-- Populate a review form.
-- Allow users to correct extracted information.
-- Identify unreadable PDFs.
+**Level 2 – Line Item Extraction**
 
-### Level 2 – Line Item Extraction
+- SKU.
+- Product description.
+- Quantity.
+- Unit price.
+- Line total.
+- Editable line-item table.
 
-- Extract SKU.
-- Extract product description.
-- Extract quantity.
-- Extract unit price.
-- Extract line total.
-- Display extracted line items in an editable table.
+### Required Validation Rules
 
-### Validation Rules
+1. Required fields must be present.
+2. Quantity and unit price must be positive.
+3. Quantity × unit price must match the line total within ₹1.
+4. Sum of line totals must match the PO total within ₹1.
+5. Duplicate PO numbers must be rejected using a database-level unique constraint.
 
-The backend should validate:
+Unreadable PDFs and scanned documents should be identified and handled through manual entry rather than unreliable automatic extraction.
 
-1. Required fields are present.
-2. Quantity and unit price are positive.
-3. Quantity multiplied by unit price matches the line total.
-4. Sum of line totals matches the PO total, within ₹1.
-5. Duplicate PO numbers are rejected using a database-level unique constraint.
+**Implemented PDF level:** [Specify completed level: L1 / L2 / Not implemented]
 
-Scanned or unreadable PDFs should be identified and sent for manual entry instead of populating the form with unreliable extracted values.
+### OCR – Future Enhancement
 
-**PDF implementation status:** Specify the exact completed extraction level (L1, L2 or neither) in the final submission. Do not claim OCR support unless implemented.
+OCR (Optical Character Recognition) can be added to support scanned purchase orders by converting PDF pages into images, extracting text and passing the resulting fields through the same validation process.
 
-### Future OCR Enhancement
+## 10. Health Check and Error Handling
 
-OCR (Optical Character Recognition) can be introduced to support scanned purchase orders.
+The backend provides centralized error handling so users receive appropriate error responses instead of internal stack traces.
 
-The proposed process would involve:
+Application errors are logged for debugging.
 
-1. Converting PDF pages into images.
-2. Extracting text using an OCR engine.
-3. Parsing the extracted content into structured PO fields.
-4. Running the same backend validation rules.
-5. Allowing users to review and correct extracted values.
+**Health endpoint:** `GET /health`
 
-## 9. Error Handling and Health Check
+The endpoint should return a successful response only when the application is running and can connect to the database.
 
-The backend provides centralized error handling to return appropriate API error responses instead of exposing internal stack traces.
-
-Application errors are logged for debugging and can be investigated through the Render deployment logs.
-
-The application provides a health-check endpoint:
-
-`GET /health`
-
-The endpoint should return a healthy response only when the application is running and the database connection is available.
-
-## 10. Deployment Architecture
-
-The application is deployed on Render using Docker.
+## 11. Deployment
 
 **Live URL:** https://two2je0149-mcaffeine-fde.onrender.com/
 
-The Docker deployment packages the application and its runtime dependencies into a container.
+The application is deployed on Render using Docker.
 
-The deployment process includes:
+The Docker deployment packages the frontend and backend runtime requirements into a container. Application configuration and secrets are supplied through environment variables.
 
-1. Building the React frontend.
-2. Preparing the FastAPI backend runtime.
-3. Configuring application processes and networking.
-4. Connecting to Supabase PostgreSQL.
-5. Starting the application through the Docker deployment configuration.
+Supabase PostgreSQL provides centralized persistent database storage.
 
-Environment variables are used to configure application secrets and external service connections.
+## 12. Demo Credentials
 
-No database data is intended to depend on the container's local filesystem.
-
-## 11. Demo Credentials
-
-The following account is provided for evaluating the approver workflow.
-
-<details>
-<summary><strong>Approver Account – Demo Login</strong></summary>
+The following account is provided for assignment evaluation.
 
 | Field | Value |
 |---|---|
@@ -295,11 +272,18 @@ The following account is provided for evaluating the approver workflow.
 | Email | 22je0149@iitism.ac.in |
 | Password | 123456 |
 
-</details>
+**Note:** This is a dedicated demo account. These publicly documented credentials should only be used for evaluation. Rotate the password after evaluation.
 
-**Important:** This is a dedicated demo account for assignment evaluation. These credentials are publicly visible in this repository, so use only a disposable test account and rotate its password after evaluation.
+**Additional required test accounts:**
 
-## 12. Local Setup Instructions
+| User | Role | Credentials |
+|---|---|---|
+| creator1 | Creator | Add configured credentials |
+| creator2 | Creator | Add configured credentials |
+| approver1 | Approver | Add configured credentials |
+| lead1 | Creator + Approver | Add configured credentials |
+
+## 13. Local Setup Instructions
 
 ### Prerequisites
 
@@ -309,7 +293,7 @@ The following account is provided for evaluating the approver workflow.
 - Git
 - Supabase project
 
-### Step 1: Clone the Repository
+### Step 1: Clone Repository
 
 ```bash
 git clone https://github.com/anuraggupta9/22je0149_mCaffeine_FDE.git
@@ -319,18 +303,18 @@ cd 22je0149_mCaffeine_FDE
 
 ### Step 2: Configure Environment Variables
 
-Configure the backend and frontend environment variables using their respective `.env.example` files.
+Configure backend and frontend environment variables using the respective `.env.example` files.
 
 Required configuration includes:
 
 - Supabase project URL.
-- Supabase publishable/anonymous key.
-- Backend database connection URL.
-- Any additional backend secrets required by the application.
+- Supabase public/anonymous key.
+- Database connection URL.
+- Other backend secrets required by the application.
 
-Never commit actual credentials or secret keys to GitHub.
+Never commit actual credentials or secret keys.
 
-### Step 3: Start the Backend
+### Step 3: Start Backend
 
 ```bash
 cd backend
@@ -358,13 +342,13 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Start FastAPI:
+Start the backend:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-### Step 4: Start the Frontend
+### Step 4: Start Frontend
 
 Open another terminal:
 
@@ -376,56 +360,52 @@ npm install
 npm run dev
 ```
 
-Configure the frontend API URL to point to the locally running backend.
+Configure the frontend API URL to point to the local backend.
 
-### Step 5: Docker Deployment
+### Step 5: Docker
 
-Build the Docker image:
+Build:
 
 ```bash
 docker build -t po-manager .
 ```
 
-Run the container:
+Run:
 
 ```bash
-docker run -p 3000:80 \
-  --env-file .env \
-  po-manager
+docker run -p 3000:80 --env-file .env po-manager
 ```
 
 Configure all required environment variables before starting the container.
 
-## 13. AI Development Transcript
+## 14. AI Development Transcript
 
-AI tools were used during the development process for problem breakdown, architecture planning, implementation assistance, debugging and refinement.
-
-The development conversations are provided below for transparency and to demonstrate the development process.
+AI tools were used during development for problem breakdown, architecture planning, implementation assistance, debugging and refinement.
 
 ### Claude AI Development Sessions
 
-**Session 1 – Project Development**
+**Session 1 – Development**
 
 [Open Claude Conversation 1](https://claude.ai/chat/7dcce639-a9a8-458e-b499-b72e3ab40662)
 
-**Session 2 – Project Development and Implementation**
+**Session 2 – Development and Implementation**
 
 [Open Claude Conversation 2](https://claude.ai/chat/8c439dd3-1b59-47d4-b7aa-0ccc0d8d6a54)
 
-### AI Usage
+### How AI Was Used
 
-AI assistance was used for:
-
-- Understanding assignment requirements and breaking them into implementation phases.
+- Understanding and breaking down assignment requirements.
 - Planning backend architecture and database models.
 - Implementing authentication and role-based access control.
 - Developing purchase order management and approval workflows.
 - Debugging API integration and deployment issues.
 - Improving frontend and backend integration.
 
-AI-generated suggestions were reviewed, tested and modified during implementation to ensure they aligned with the application's requirements.
+AI-generated suggestions were reviewed, tested and modified during implementation to ensure they aligned with the application requirements.
 
-**Conversation exports:** Unedited AI conversation exports should be maintained in the repository under:
+### Conversation Exports
+
+Unedited AI conversation exports should also be included in the repository:
 
 ```text
 ai-session/
@@ -433,24 +413,22 @@ ai-session/
 └── session-2/
 ```
 
-Both sessions are included to provide transparency into the development process.
+Both development sessions are provided for transparency.
 
-## 14. Known Limitations and Future Improvements
-
-Potential improvements include:
+## 15. Known Limitations and Future Improvements
 
 - OCR support for scanned purchase orders.
 - Improved PDF parsing for different vendor templates.
 - Automated email notifications for approval decisions.
 - More comprehensive automated tests for authorization and workflow transitions.
 - Improved monitoring and structured application logging.
-- Advanced reporting and analytics for purchase order activities.
-- Better handling of different vendor document formats.
+- Advanced reporting and analytics.
+- Support for additional vendor document formats.
 
 ---
 
 **Developed by Anurag Kumar**  
 IIT (ISM) Dhanbad | Admission Number: 22JE0149
 
-**Assignment:** PEP Brands – Enterprise Engineering FDE Technical Assignment  
-**Brands:** mCaffeine and HYPHEN
+**PEP Brands – Enterprise Engineering FDE Technical Assignment**  
+**Brands: mCaffeine and HYPHEN**
